@@ -59,16 +59,16 @@ footer{margin-top:28px;color:var(--dim);font-size:.85rem}
 <footer>من مساعدي سانتا السري 🎅</footer>
 <script>
 // ====== الإعدادات ======
-var START_DATE="2026-12-08";
+var START_DATE="2026-12-09";
 var PARTY_DATE="2026-12-19";
-var TOTAL=12;
+var TOTAL=11;
 // ضع رابط يوتيوب المباشر لكل أغنية بين علامتي التنصيص. إذا ترك فارغ بيفتح بحث
-var LINKS={"عيش بشوقك":"","ريحة الحبايب":"","ياريتني":"","سلامتك":"","بعد الأيام":"","إنساني":"","كل ما تغيب":"","عيشالك":"","بحبك يا مصر":"","أنا مش سهل":"","اتحداك":"","فاكر لما":""};
+var LINKS={"يا فرحة":"","كلك نظر":"","عيش بشوقك":"","ناسيني ليه":"","نفس النهاية":"","اطمن":"","صعبة":"","حلم سنين":"","بنت الإيه":"","قد التحدي":"","اختراع":"","اللي جاي أحلى":""};
 var SONGS={
-  "😄 مبسوطة":["عيش بشوقك","ريحة الحبايب","ياريتني"],
-  "😮‍💨 تعبانة":["سلامتك","بعد الأيام","إنساني"],
-  "🌿 رايقة":["كل ما تغيب","عيشالك","بحبك يا مصر"],
-  "😤 مضغوطة":["أنا مش سهل","اتحداك","فاكر لما"]
+  "😄 مبسوطة":["يا فرحة","كلك نظر","عيش بشوقك"],
+  "😮‍💨 تعبانة":["ناسيني ليه","نفس النهاية","اطمن"],
+  "🌿 رايقة":["صعبة","حلم سنين","بنت الإيه"],
+  "😤 مضغوطة":["قد التحدي","اختراع","اللي جاي أحلى"]
 };
 // آية لكل طبقة (فاندايك، بدون تشكيل). راجع الكلمات بإنجيلك
 var VERSES=[
@@ -82,7 +82,7 @@ var VERSES=[
 ["رومية 15:13","وليملأكم إله الرجاء كل سرور وسلام في الإيمان، لتزدادوا في الرجاء بقوة الروح القدس."],
 ["متى 11:28","تعالوا إلي يا جميع المتعبين والثقيلي الأحمال وأنا أريحكم."],
 ["مزمور 46:1","الله لنا ملجأ وقوة، عونا في الضيقات وجد شديدا."],
-["يوحنا 1:5","والنور يضيء في الظلمة، والظلمة لم تدركه."],
+
 ["لوقا 2:10-11","فقال لهم الملاك: «لا تخافوا! فها أنا أبشركم بفرح عظيم يكون لجميع الشعب. إنه ولد لكم اليوم في مدينة داود مخلص هو المسيح الرب»."]
 ];
 var ICONS=["🔴","🍭","🎁","🔔","❄️","🧦","🕯️","🍪","💙","🎀","🦌","✨"];
@@ -116,7 +116,7 @@ var today=isTest?parse(hs):new Date(now0.getFullYear(),now0.getMonth(),now0.getD
 var s0=parse(START_DATE), s1=parse(PARTY_DATE), DAY=864e5;
 var span=Math.max(1,Math.round((s1-s0)/DAY));
 var elapsed=Math.min(span,Math.max(0,Math.round((today-s0)/DAY)));
-var p=elapsed/span, floors=Math.max(1,Math.round(p*TOTAL)), daysLeft=span-elapsed, complete=daysLeft===0;
+var p=elapsed/span, floors=Math.min(TOTAL,elapsed+1), daysLeft=span-elapsed, complete=daysLeft===0;
 document.getElementById("count").textContent=complete?"اليوم يوم الافتتاح 🎉":"باقي "+daysLeft+" يوم";
 
 var NS="http://www.w3.org/2000/svg", svg=document.getElementById("tree");
@@ -169,7 +169,7 @@ showVerse(floors-1);
 // المؤقت
 var tm=document.getElementById("tm");
 function z(v){return("0"+v).slice(-2);}
-function tick(){var n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),sc=Math.floor((m-n)/1000);
+function tick(){var n=new Date();if(!isTest&&n.getDate()!==now0.getDate())location.reload();var m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),sc=Math.floor((m-n)/1000);
   tm.textContent=complete?"الشجرة اكتملت 🎄":"الطبقة الجاية بعد "+z(Math.floor(sc/3600))+":"+z(Math.floor(sc%3600/60))+":"+z(sc%60);}
 tick();setInterval(tick,1000);
 // المزاج
